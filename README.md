@@ -11,6 +11,6 @@ A C# console app simulating a smart garden with plants, weather, sensors, and AI
 - Daily reports with LINQ
 
 ## Tech Stack
-- C# 11, .NET 8
+- C# 11, .NET 9
 - OOP: Inheritance, Interfaces, Generics
 - LINQ for analytics
