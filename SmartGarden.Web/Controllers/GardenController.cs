@@ -22,10 +22,8 @@ public class GardenController : Controller
     {
         foreach (var plant in _plants)
         {
-            // Parowanie
             plant.SoilMoisture -= 3.0 + Random.Shared.NextDouble() * 2;
-        
-            // Deszcz (30% szans)
+            
             if (Random.Shared.NextDouble() < 0.3)
                 plant.SoilMoisture += Random.Shared.NextDouble() * 8;
 
@@ -36,4 +34,39 @@ public class GardenController : Controller
 
         return RedirectToAction("Index");
     }
+    
+    public IActionResult Report()
+    {
+        
+        var report = new
+        {
+            Total = _plants.Count,
+            Alive = _plants.Count(p => p.IsAlive),
+            AvgMoisture = _plants.Average(p => p.SoilMoisture)
+        };
+        
+        return View(report);
+    }
+    
+    private static int _irrigatedToday = 0;
+
+    [HttpPost]
+    public IActionResult Water()
+    {
+        int count = 0;
+        foreach (var plant in _plants)
+        {
+            if (plant.NeedsWater)
+            {
+                plant.SoilMoisture = Math.Min(100, plant.SoilMoisture + 15);
+                plant.NeedsWater = plant.SoilMoisture < 60;
+                count++;
+            }
+        }
+        _irrigatedToday += count;
+        TempData["Message"] = $"Watered {count} plants!";
+        return RedirectToAction("Index");
+    }
+    
+    
 }

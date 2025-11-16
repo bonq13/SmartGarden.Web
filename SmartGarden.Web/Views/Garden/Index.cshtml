@@ -1,6 +1,16 @@
 ﻿@model List<SmartGarden.Web.Models.Plant>
 
+
 <h1>Smart Garden</h1>
+
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <strong>Success!</strong> @TempData["Message"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
 
 <table class="table">
     <thead>
@@ -24,6 +34,16 @@
     </tbody>
 </table>
 
-<form asp-action="Simulate" method="post">
-    <button type="submit" class="btn btn-primary">Simulate Day</button>
+<div class="mb-3">
+    <form asp-action="Simulate" method="post" class="d-inline">
+        <button type="submit" class="btn btn-primary">Simulate Day</button>
+    </form>
+    <form asp-action="Water" method="post" class="d-inline ms-2">
+        <button type="submit" class="btn btn-success">Water Plants</button>
+    </form>
+</div>
+
+<form asp-action="Report"  method="post">
+    <a asp-action="Report" class="btn btn-info">View Report</a>
 </form>
+

@@ -1,0 +1,9 @@
+﻿@model dynamic
+
+<h2>Daily Report</h2>
+<ul>
+    <li>Total plants: @Model.Total</li>
+    <li>Alive: @Model.Alive</li>
+    <li>Avg moisture: @Model.AvgMoisture.ToString("F1")%</li>
+</ul>
+<a asp-action="Index" class="btn btn-secondary">Back</a>
