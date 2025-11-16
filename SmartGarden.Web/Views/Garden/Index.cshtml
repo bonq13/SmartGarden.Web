@@ -1,0 +1,25 @@
+﻿@model List<SmartGarden.Web.Models.Plant>
+
+<h1>Smart Garden</h1>
+
+<table class="table">
+    <thead>
+    <tr>
+        <th>Name</th>
+        <th>Moisture</th>
+        <th>Status</th>
+        <th>Needs Water?</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var plant in Model)
+    {
+        <tr>
+            <td>@plant.Name</td>
+            <td>@plant.SoilMoisture.ToString("F1")%</td>
+            <td>@(plant.IsAlive ? "Alive" : "Dead")</td>
+            <td>@(plant.NeedsWater ? "Yes" : "No")</td>
+        </tr>
+    }
+    </tbody>
+</table>
